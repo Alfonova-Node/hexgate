@@ -1,0 +1,18 @@
+{
+  "name": "hexgate",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "identity": "tsx scripts/identity.ts",
+    "fund": "tsx scripts/fund.ts"
+  },
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "@concordium/web-sdk": "^12.1.0",
+    "@scure/bip39": "^2.4.0",
+    "tsx": "^4.23.15"
+  }
+}
