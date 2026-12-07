@@ -2,7 +2,7 @@
 import * as sdk from "@concordium/web-sdk";
 import fs from "node:fs";
 import crypto from "node:crypto";
-import { Registry, loadSigner } from "./registry.mjs";
+import { Registry, loadSigner } from "../src/registry.mjs";
 
 const cardPath = "cards/agent-card.json";
 const agentUri = process.argv[2];

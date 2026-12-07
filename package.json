@@ -12,7 +12,13 @@
   "type": "module",
   "dependencies": {
     "@concordium/web-sdk": "^12.1.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@scure/bip39": "^2.4.0",
-    "tsx": "^4.23.15"
+    "@x402/concordium": "^2.33.0",
+    "@x402/core": "^2.33.0",
+    "@x402/mcp": "^2.33.0",
+    "ethers": "^6.17.0",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.7"
   }
 }

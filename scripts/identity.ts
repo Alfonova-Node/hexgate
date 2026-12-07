@@ -64,7 +64,7 @@ if (cmd === "request") {
   const w = sdk.ConcordiumHdWallet.fromSeedPhrase(seed(), NET);
   const identity = JSON.parse(fs.readFileSync(`${DIR}/identity.json`, "utf8"));
   const global = await client.getCryptographicParameters();
-  const names = ["owner", "sponsor"];
+  const names = ["owner", "sponsor", "user"];
   for (let credNumber = 0; credNumber < names.length; credNumber++) {
     const name = names[credNumber];
     const file = `${DIR}/${name}.export`;

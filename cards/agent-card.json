@@ -4,30 +4,86 @@
   "description": "Tool-integrity gateway for MCP agents: publishes per-tool definition hashes, serves an MCP endpoint whose paid tools settle with x402 on Concordium testnet, and anchors a tamper-evident audit head in the CIS-8004 registry metadata after every served request.",
   "version": "0.1.0",
   "url": "https://github.com/Alfonova-Node/hexgate",
-  "mcp_endpoint": "SET_AFTER_DEPLOY",
-  "trust_models": ["onchain:CIS-8004", "x402", "mcp"],
+  "mcp_endpoint": "https://dash.alfonodes.cc.cd/hexgate/mcp",
+  "trust_models": [
+    "onchain:CIS-8004",
+    "x402",
+    "mcp"
+  ],
   "tools": [
     {
       "name": "chain_lookup",
       "description": "Look up a Concordium account or transaction on mainnet or testnet via gRPC and return balance/nonce/status details.",
-      "input_schema": { "type": "object", "properties": { "kind": { "enum": ["account", "transaction"] }, "network": { "enum": ["mainnet", "testnet"] }, "id": { "type": "string" } }, "required": ["kind", "network", "id"] },
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "enum": [
+              "account",
+              "transaction"
+            ]
+          },
+          "network": {
+            "enum": [
+              "mainnet",
+              "testnet"
+            ]
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "network",
+          "id"
+        ]
+      },
       "payment": "x402"
     },
     {
       "name": "ccd_price",
       "description": "Return the current CCD/USD price and 24h change from public market data.",
-      "input_schema": { "type": "object", "properties": {}, "required": [] },
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
       "payment": "x402"
     },
     {
       "name": "badge_verify",
       "description": "Verify any CIS-8004 agent registration: reads agentOf + metadata hash via gRPC and re-hashes the live Agent Card to detect tampering.",
-      "input_schema": { "type": "object", "properties": { "agent": { "type": "string", "description": "token id or badge address" } }, "required": ["agent"] },
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "agent": {
+            "type": "string",
+            "description": "token id or badge address"
+          }
+        },
+        "required": [
+          "agent"
+        ]
+      },
       "payment": "free"
     }
   ],
   "extensions": {
-    "verified_by_concordium": { "network": "testnet", "registry": { "index": 12802, "subindex": 0 } },
-    "hexgate": { "audit_head_key": "hexgate.audit.head", "manifest_root_key": "hexgate.tools" }
+    "verified_by_concordium": {
+      "network": "testnet",
+      "registry": {
+        "index": 12802,
+        "subindex": 0
+      }
+    },
+    "hexgate": {
+      "audit_head_key": "hexgate.audit.head",
+      "manifest_root_key": "hexgate.tools"
+    },
+    "x402": {
+      "version": "1",
+      "network": "ccd:4221332d34e1694168c2a0c0b3fd0f27"
+    }
   }
 }
