@@ -1,2 +1,6 @@
 .secrets/
 node_modules/
+demo/out/
+demo/narr/
+demo/*.py
+demo/real_*.txt
